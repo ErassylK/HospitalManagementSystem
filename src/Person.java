@@ -1,0 +1,54 @@
+public class Person {
+    private static int idGen = 1;
+    protected int id;
+    private String name;
+    private int age;
+
+    public Person(){
+        this.id = idGen++;
+        this.name = "Unknown";
+        this.age = 0;
+    }
+    public Person(String name, int age){
+        this();
+        setName(name);
+        setAge(age);
+    }
+    private boolean isValidName(String name)
+    {return name != null && !name.isBlank();}
+    private boolean isValidAge(int age){
+        return age >= 0 && age <=120;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        if (isValidName(name)) this.name = name;
+        else System.out.println("Invalid name.");
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        if (isValidAge(age)) this.age = age;
+        else System.out.println("Invalid age");
+    }
+    public void displayInfo(){
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Age" + age);
+    }
+    @Override
+    public String toString(){
+        return "ID: " + id + " , Name: " + name + " , Age: " + age;
+    }
+
+}

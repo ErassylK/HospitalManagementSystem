@@ -1,69 +1,69 @@
 # Hospital Management System
 
-Консольное Java-приложение для управления данными больницы: пациентами, врачами, отделениями и приемами. Проект разработан в рамках задания по объектно-ориентированному программированию в Astana IT University.
+A console-based Java application for managing hospital data, including patients, doctors, departments, and appointments. The project was developed as an object-oriented programming assignment at Astana IT University.
 
-## Возможности
+## Features
 
-- Просмотр списков пациентов, врачей, отделений и приемов.
-- Поиск пациента или врача по уникальному идентификатору.
-- Начисление услуг на счет пациента.
-- Оплата счета с проверкой допустимой суммы.
-- Изменение специализации врача.
-- Демонстрация наследования, полиморфизма, инкапсуляции и отношений между объектами.
-- Валидация пользовательского ввода и числовых значений.
+- View lists of patients, doctors, departments, and appointments.
+- Find a patient or doctor by unique ID.
+- Add charges for services to a patient's account.
+- Pay a patient's bill with validation of the entered amount.
+- Change a doctor's specialization.
+- Demonstrate inheritance, polymorphism, encapsulation, and relationships between objects.
+- Validate user input and numeric values.
 
-## Технологии
+## Technologies
 
 - Java 17+
 - IntelliJ IDEA
-- Консольный интерфейс
+- Console interface
 
-## Требования
+## Requirements
 
-- Установленный JDK 17 или новее.
-- Переменная среды `JAVA_HOME`, указывающая на установленный JDK.
-- Терминал или IDE с поддержкой Java.
+- JDK 17 or newer installed.
+- The `JAVA_HOME` environment variable must point to the installed JDK.
+- A terminal or IDE with Java support.
 
-Проверить установку Java:
+Check the Java installation:
 
 ```bash
 java -version
 javac -version
 ```
 
-## Запуск
+## Running the Application
 
 ### IntelliJ IDEA
 
-1. Откройте папку проекта в IntelliJ IDEA.
-2. Убедитесь, что в настройках проекта выбран установленный JDK.
-3. Откройте файл `src/Main.java`.
-4. Запустите метод `main`.
+1. Open the project folder in IntelliJ IDEA.
+2. Make sure the installed JDK is selected in the project settings.
+3. Open `src/Main.java`.
+4. Run the `main` method.
 
-### Командная строка
+### Command Line
 
-Из корня проекта выполните:
+Run the following commands from the project root:
 
 ```bash
 javac -d out src/*.java
 java -cp out Main
 ```
 
-## Меню приложения
+## Application Menu
 
-| Клавиша | Действие |
+| Key | Action |
 | --- | --- |
-| `1` | Показать всех пациентов |
-| `2` | Показать всех врачей |
-| `3` | Показать отделения |
-| `4` | Показать записи на прием |
-| `5` | Найти человека по ID |
-| `6` | Начислить пациенту оплату за услугу |
-| `7` | Оплатить счет пациента |
-| `8` | Изменить специализацию врача |
-| `0` | Завершить работу |
+| `1` | Show all patients |
+| `2` | Show all doctors |
+| `3` | Show departments |
+| `4` | Show appointments |
+| `5` | Find a person by ID |
+| `6` | Charge a patient for a service |
+| `7` | Pay a patient's bill |
+| `8` | Change a doctor's specialization |
+| `0` | Exit |
 
-## Структура проекта
+## Project Structure
 
 ```text
 HospitalManagementSystem/
@@ -82,29 +82,29 @@ HospitalManagementSystem/
 └── README.md
 ```
 
-## Реализованные принципы ООП
+## Implemented OOP Principles
 
-| Принцип | Реализация в проекте |
+| Principle | Implementation in the project |
 | --- | --- |
-| Инкапсуляция | Приватные поля и сеттеры с проверкой значений |
-| Наследование | Классы `Patient` и `Doctor` наследуются от `Person` |
-| Полиморфизм | Переопределение `displayInfo()` и `toString()` в дочерних классах |
-| Абстракция | Интерфейс `Billable` для работы с счетами пациента |
-| Ассоциация | Прием связывает объект пациента с объектом врача |
-| Агрегация | Отделение содержит список существующих врачей |
-| Композиция | `Appointment` создает и хранит объект `AppointmentDetails` |
-| Модификаторы доступа | Используются public, private, protected и package-private элементы |
+| Encapsulation | Private fields and setters that validate values |
+| Inheritance | The `Patient` and `Doctor` classes inherit from `Person` |
+| Polymorphism | Overridden `displayInfo()` and `toString()` methods in subclasses |
+| Abstraction | The `Billable` interface for managing patient accounts |
+| Association | An appointment connects a patient object with a doctor object |
+| Aggregation | A department contains a list of existing doctors |
+| Composition | `Appointment` creates and stores an `AppointmentDetails` object |
+| Access modifiers | Uses public, private, protected, and package-private elements |
 
-## Валидация
+## Validation
 
-- Имя, диагноз и специализация не могут быть пустыми.
-- Возраст должен находиться в диапазоне от 0 до 120 лет.
-- Зарплата и начальный баланс не могут быть отрицательными.
-- Сумма начисления и оплаты должна быть конечным положительным числом.
-- Оплата не может превышать остаток по счету.
-- При некорректной операции предыдущие значения сохраняются.
-- Некорректный текстовый ввод не прерывает работу меню.
+- Name, diagnosis, and specialization cannot be empty.
+- Age must be between 0 and 120 years.
+- Salary and initial balance cannot be negative.
+- Charge and payment amounts must be finite positive numbers.
+- Payments cannot exceed the outstanding bill balance.
+- Previous values are preserved after an invalid operation.
+- Invalid text input does not interrupt the menu.
 
-## UML-диаграмма
+## UML Diagram
 
-![UML-диаграмма системы управления больницей](HospitalManagementSystem_UML.png)
+![UML diagram of the hospital management system](HospitalManagementSystem_UML.png)
